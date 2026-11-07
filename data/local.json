@@ -1,0 +1,42 @@
+{
+  "_note": "Everyday notes tying elements to students' lives around Jalihal / Sangli. Written for SCOPE Science Lab; edit freely.",
+  "everyday": {
+    "1":  ["In every drop of water from the well and the canal — H₂O.", "विहिरीच्या आणि कालव्याच्या पाण्याच्या प्रत्येक थेंबात — H₂O."],
+    "2":  ["Fills the balloons at the jatra that float up and away.", "जत्रेतले वर उडणारे फुगे यानेच भरलेले असतात."],
+    "3":  ["Inside the battery of every mobile phone.", "प्रत्येक मोबाइलच्या बॅटरीत."],
+    "6":  ["Charcoal in the chulha, the 'lead' of your pencil (graphite), and every living thing.", "चुलीतला कोळसा, पेन्सिलमधील ग्रॅफाइट आणि प्रत्येक सजीव."],
+    "7":  ["78% of the air — and the urea spread on sugarcane fields.", "हवेत ७८% — आणि उसाच्या शेतात टाकला जाणारा युरिया."],
+    "8":  ["21% of the air you breathe on the walk to school.", "शाळेत चालत जाताना घेतलेल्या श्वासातील हवेत २१%."],
+    "9":  ["The fluoride in toothpaste.", "टूथपेस्टमधील फ्लुओराइड."],
+    "10": ["Glows red-orange in old neon signboards.", "जुन्या निऑन फलकांमध्ये लाल-नारिंगी चमकतो."],
+    "11": ["Half of kitchen salt, NaCl.", "स्वयंपाकघरातील मीठ NaCl मधील अर्धा भाग."],
+    "12": ["At the centre of chlorophyll, the green in every leaf.", "पानांना हिरवा रंग देणाऱ्या हरितद्रव्याच्या केंद्रस्थानी."],
+    "13": ["Light kitchen vessels and foil.", "हलकी भांडी आणि फॉइल."],
+    "14": ["Sand from the Krishna riverbank, glass, and solar panels.", "कृष्णाकाठची वाळू, काच आणि सोलर पॅनेल."],
+    "15": ["The P in DAP fertiliser, and the matchbox strip.", "DAP खतातील P आणि काडेपेटीची पट्टी."],
+    "16": ["The sulphur spray used on grape vineyards around Sangli.", "सांगली परिसरातील द्राक्षबागांवर मारली जाणारी गंधक फवारणी."],
+    "17": ["Bleaching powder that keeps the village water tank clean.", "गावाची पाण्याची टाकी स्वच्छ ठेवणारी ब्लीचिंग पावडर."],
+    "19": ["The K in potash fertiliser; bananas are rich in it.", "पोटॅश खतातील K; केळीत भरपूर असते."],
+    "20": ["Chuna for whitewashing walls — and your bones and milk.", "भिंतींना लावायचा चुना — आणि हाडे व दूध."],
+    "24": ["Makes the stainless-steel tiffin shine and not rust.", "स्टेनलेस स्टीलच्या डब्याला चमक देतो आणि गंजू देत नाही."],
+    "26": ["Ploughs, sickles, rods in buildings — and the haemoglobin in your blood.", "नांगर, विळे, इमारतींतील सळया — आणि रक्तातील हिमोग्लोबिन."],
+    "29": ["Electric wires and the copper tambya at home.", "विजेच्या तारा आणि घरातील तांब्याचा तांब्या."],
+    "30": ["The coating on galvanised roof sheets that stops rust.", "पत्र्यांवरील गंज रोखणारा थर (गॅल्व्हनायझिंग)."],
+    "47": ["Anklets (painjan) and silver coins.", "पैंजण आणि चांदीची नाणी."],
+    "50": ["Kalai — the tin coating on brass and copper vessels.", "कल्हई — पितळी व तांब्याच्या भांड्यांवरील कथिलाचा थर."],
+    "53": ["Added to salt: 'iodised salt'.", "मिठात मिसळलेले — 'आयोडिनयुक्त मीठ'."],
+    "74": ["The glowing thin wire in old filament bulbs.", "जुन्या बल्बमधील चमकणारी बारीक तार."],
+    "79": ["Jewellery — and it never rusts.", "दागिने — आणि ते कधीच गंजत नाही."],
+    "80": ["The silver line in old clinical thermometers — a liquid metal.", "जुन्या थर्मामीटरमधील चंदेरी रेषा — द्रव धातू."],
+    "82": ["Inside tractor and vehicle batteries.", "ट्रॅक्टर व वाहनांच्या बॅटरीत."],
+    "92": ["Fuel for nuclear power at Tarapur, Maharashtra.", "महाराष्ट्रातील तारापूर अणुऊर्जा केंद्रातील इंधन."]
+  },
+  "facts": {
+    "21": ["Mendeleev left a gap here in 1869 and called it eka-boron. It was found in 1879.", "मेंडेलीव्हने १८६९ मध्ये येथे रिकामी जागा सोडली व त्याला एका-बोरॉन म्हटले. १८७९ मध्ये ते सापडले."],
+    "31": ["Mendeleev predicted 'eka-aluminium' here; gallium matched his guess when found in 1875.", "मेंडेलीव्हने येथे 'एका-ॲल्युमिनिअम' चे भाकीत केले; १८७५ मध्ये सापडलेले गॅलिअम त्याच्या अंदाजाशी जुळले."],
+    "32": ["Mendeleev's 'eka-silicon' — found in 1886, with almost exactly the mass he predicted.", "मेंडेलीव्हचे 'एका-सिलिकॉन' — १८८६ मध्ये सापडले, अंदाजलेल्या वस्तुमानाइतकेच."],
+    "1":  ["Hydrogen's place is a puzzle: it has 1 valence electron like Group 1, but is a gas like Group 17.", "हायड्रोजनचे स्थान कोडे आहे: गण १ प्रमाणे एक संयुजा इलेक्ट्रॉन, पण गण १७ प्रमाणे वायू."],
+    "101": ["Named after Dmitri Mendeleev, who arranged the first periodic table.", "पहिली आवर्त सारणी मांडणाऱ्या दिमित्री मेंडेलीव्हचे नाव."],
+    "18": ["Noble gases were unknown to Mendeleev — a whole new group was added later.", "राजवायू मेंडेलीव्हला माहीत नव्हते — नंतर संपूर्ण नवीन गण जोडला गेला."]
+  }
+}

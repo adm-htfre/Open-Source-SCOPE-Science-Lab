@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodic Table · SCOPE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Archivo:wght@500;600;700;800;900&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap">
+<style>
+/* SCOPE Science Lab — periodic table. Paper-and-highlighter language shared with the Geography Lab. */
+:root{
+  --paper:#ebe6da; --paper-hi:#f6f2e8; --card:#fbf9f4; --ink:#15171c; --muted:#6b675d; --hl:#f7d548;
+  --blue:#3b6fd6; --red:#d1543a; --green:#2f8a4f; --grid:rgba(21,23,28,.05); --shadow:0 2px 0 rgba(21,23,28,.08),0 10px 24px -12px rgba(80,60,20,.25);
+  --c-alk:#d1543a; --c-ae:#e2913f; --c-tm:#c9a227; --c-ptm:#6f9f62; --c-mtl:#2f9a8a; --c-nm:#3b6fd6; --c-ng:#8462c4; --c-lan:#c46a92; --c-act:#9a6a4b; --c-unk:#a59e8e;
+  --s-S:#6b675d; --s-L:#3b6fd6; --s-G:#9ccbe8; --s-U:#d9d3c4;
+  --b-s:#d1543a; --b-p:#3b6fd6; --b-d:#c9a227; --b-f:#2f8a4f;
+  --m-metal:#c9a227; --m-metalloid:#2f9a8a; --m-nonmetal:#3b6fd6; --m-unknown:#a59e8e;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --f-serif:"Source Serif 4",Georgia,serif; --f-caps:"Archivo",system-ui,sans-serif;
+  --f-mr-head:"Tiro Devanagari Marathi","Mukta",serif; --f-mr:"Mukta","Noto Sans Devanagari",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#1b1a17; --paper-hi:#22201c; --card:#23211d; --ink:#f1ece0; --muted:#a9a293; --hl:#e8c234;
+  --blue:#6f9bf0; --red:#ec7c62; --green:#5cc483; --grid:rgba(241,236,224,.045); --shadow:0 2px 0 rgba(0,0,0,.35),0 10px 24px -12px rgba(0,0,0,.6);
+  --c-alk:#ec7c62; --c-ae:#f0a660; --c-tm:#e0bd45; --c-ptm:#8cc07e; --c-mtl:#4fc0ae; --c-nm:#6f9bf0; --c-ng:#a68be0; --c-lan:#e08ab0; --c-act:#c08e6c; --c-unk:#7d776a;
+  --s-S:#a9a293; --s-L:#6f9bf0; --s-G:#3e6f8f; --s-U:#3a372f;
+  --b-s:#ec7c62; --b-p:#6f9bf0; --b-d:#e0bd45; --b-f:#5cc483;
+  --m-metal:#e0bd45; --m-metalloid:#4fc0ae; --m-nonmetal:#6f9bf0; --m-unknown:#7d776a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1b1a17; --paper-hi:#22201c; --card:#23211d; --ink:#f1ece0; --muted:#a9a293; --hl:#e8c234;
+  --blue:#6f9bf0; --red:#ec7c62; --green:#5cc483; --grid:rgba(241,236,224,.045); --shadow:0 2px 0 rgba(0,0,0,.35),0 10px 24px -12px rgba(0,0,0,.6);
+  --c-alk:#ec7c62; --c-ae:#f0a660; --c-tm:#e0bd45; --c-ptm:#8cc07e; --c-mtl:#4fc0ae; --c-nm:#6f9bf0; --c-ng:#a68be0; --c-lan:#e08ab0; --c-act:#c08e6c; --c-unk:#7d776a;
+  --s-S:#a9a293; --s-L:#6f9bf0; --s-G:#3e6f8f; --s-U:#3a372f;
+  --b-s:#ec7c62; --b-p:#6f9bf0; --b-d:#e0bd45; --b-f:#5cc483;
+  --m-metal:#e0bd45; --m-metalloid:#4fc0ae; --m-nonmetal:#6f9bf0; --m-unknown:#7d776a; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background-color:var(--paper);color:var(--ink);font-family:var(--f-serif);font-size:16px;line-height:1.45;
+  background-image:radial-gradient(ellipse at 50% 20%,var(--paper-hi),transparent 70%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:100% 100%,28px 28px,28px 28px;background-attachment:fixed;
+  padding:18px max(16px,env(safe-area-inset-right)) 96px max(16px,env(safe-area-inset-left))}
+html[lang="mr"] body{font-family:var(--f-mr)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.caps{font-family:var(--f-caps);font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+html[lang="mr"] .caps{font-family:var(--f-mr);font-weight:700;text-transform:none;letter-spacing:0}
+.num{font-variant-numeric:tabular-nums}
+mark{background:none;color:inherit;position:relative;z-index:0;padding:0 .08em}
+mark::before{content:"";position:absolute;z-index:-1;left:-.06em;right:-.06em;top:.12em;bottom:.04em;background:var(--hl);transform:skew(-4deg) rotate(-1deg);border-radius:2px}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-size:12px;color:var(--muted)}
+h1{font-family:var(--f-serif);font-weight:700;font-size:clamp(34px,5.4vw,58px);line-height:1;margin:6px 0 4px;letter-spacing:-.01em}
+html[lang="mr"] h1{font-family:var(--f-mr-head);font-weight:400;line-height:1.3;letter-spacing:0}
+.lede{font-style:italic;color:var(--muted);margin:0;max-width:52ch}
+html[lang="mr"] .lede{font-style:normal}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:7px 12px;font-family:var(--f-caps);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.seg button.mr{font-family:var(--f-mr);font-weight:700;letter-spacing:0;font-size:14px;text-transform:none;padding:4px 12px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:10px;padding:7px 14px;font-family:var(--f-caps);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 2px 0 var(--ink);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn:active{transform:translateY(2px);box-shadow:0 0 0 var(--ink)}
+.btn.on{background:var(--blue);color:#fff;border-color:var(--ink)}
+html[lang="mr"] .btn{font-family:var(--f-mr);font-weight:700;letter-spacing:0;text-transform:none;font-size:14px;padding:5px 14px}
+.iconbtn{width:38px;height:36px;padding:0;display:grid;place-items:center}
+
+/* colour-by */
+.modes{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.modes button{flex:none;border:2px solid var(--ink);background:var(--card);border-radius:2px;padding:6px 11px;font-family:var(--f-caps);font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:background .2s var(--ease)}
+html[lang="mr"] .modes button{font-family:var(--f-mr);font-weight:600;font-size:14px;letter-spacing:0;text-transform:none;padding:3px 11px}
+.modes button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.modes .lbl{flex:none;align-self:center;font-size:11px;color:var(--muted);margin-right:4px}
+
+/* layout */
+.main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);gap:16px;align-items:start}
+@media (max-width:1060px){.main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:var(--shadow)}
+.tablecard{padding:14px 14px 12px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.thead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.thead h2{margin:0;font-family:var(--f-serif);font-weight:700;font-size:22px;line-height:1.15}
+html[lang="mr"] .thead h2{font-family:var(--f-mr-head);font-weight:400;line-height:1.3}
+.search{display:flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:10px;padding:2px 10px;background:var(--paper-hi)}
+.search input{border:0;background:none;outline:none;width:150px;padding:5px 0;font-family:var(--f-caps);font-weight:600;font-size:14px}
+html[lang="mr"] .search input{font-family:var(--f-mr)}
+
+/* the table */
+.scroller{overflow-x:auto;margin:0 -4px;padding:4px 4px 6px;scrollbar-width:thin}
+.ptable{container-type:inline-size;min-width:640px}
+.pt{display:grid;grid-template-columns:20px repeat(18,minmax(0,1fr));grid-template-rows:18px repeat(7,auto) 10px repeat(2,auto);gap:3px}
+.lab{font-family:var(--f-caps);font-weight:800;font-size:10px;color:var(--muted);display:grid;place-items:center;font-variant-numeric:tabular-nums}
+html[lang="mr"] .lab{font-family:var(--f-mr)}
+.el{position:relative;aspect-ratio:1/1.12;border:1.5px solid var(--ink);border-radius:5px;padding:0;background:var(--tile,var(--card));color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;min-width:0;
+  transition:background-color .5s var(--ease),opacity .35s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.el.dark{color:#fff}
+:root[data-theme="dark"] .el.dark{color:#14130f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .el.dark{color:#14130f}}
+.el .z{position:absolute;top:2px;left:3px;font-family:var(--f-caps);font-weight:700;font-size:clamp(7px,.95cqw,11px);line-height:1;opacity:.85}
+.el .sy{font-family:var(--f-caps);font-weight:800;font-size:clamp(11px,2.05cqw,24px);line-height:1;margin-top:4%}
+.el .nm{font-family:var(--f-caps);font-weight:600;font-size:clamp(6px,.82cqw,10px);line-height:1.1;margin-top:3px;max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[lang="mr"] .el .nm{font-family:var(--f-mr);font-weight:500;font-size:clamp(7px,.92cqw,11px)}
+.el .badge{position:absolute;top:2px;right:3px;font-family:var(--f-caps);font-weight:900;font-size:clamp(8px,1.1cqw,12px);line-height:1}
+@container (max-width:860px){.el .nm{display:none}}
+.el:hover{transform:translateY(-2px);box-shadow:0 3px 0 var(--ink);z-index:2}
+.el.sel{box-shadow:0 0 0 3px var(--blue),0 0 0 5px var(--ink);z-index:3}
+.el.dim{opacity:.22}
+.el.right{background:var(--green)!important;color:#fff}
+.el.wrong{background:var(--red)!important;color:#fff;animation:shake .35s}
+.el.reveal{box-shadow:0 0 0 3px var(--blue),0 0 0 5px var(--ink);animation:pulse 1s 2}
+.el.nodata{background-image:repeating-linear-gradient(45deg,transparent 0 4px,var(--grid) 4px 6px)}
+.ph{border:1.5px dashed var(--muted);border-radius:5px;display:grid;place-items:center;font-family:var(--f-caps);font-weight:700;font-size:clamp(7px,.9cqw,11px);color:var(--muted);text-align:center;line-height:1.1}
+.quiz-on .el .nm,.quiz-on .el .z,.quiz-on .el .badge{visibility:hidden}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes pulse{50%{transform:scale(1.12)}}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;min-height:30px}
+.lchip{display:inline-flex;align-items:center;gap:7px;border:0;background:none;padding:3px 2px;font-family:var(--f-caps);font-weight:700;font-size:12px;letter-spacing:.04em;border-radius:4px;transition:opacity .2s}
+html[lang="mr"] .lchip{font-family:var(--f-mr);font-weight:500;font-size:14px;letter-spacing:0}
+.lchip i{width:14px;height:14px;border:1.5px solid var(--ink);border-radius:3px;flex:none}
+.lchip.off{opacity:.4}
+.ramp{display:flex;align-items:center;gap:10px;font-family:var(--f-caps);font-weight:700;font-size:12px;flex-wrap:wrap}
+.ramp .bar{width:min(300px,50vw);height:14px;border:1.5px solid var(--ink);border-radius:3px}
+.swipe{display:none;font-size:10.5px;color:var(--muted)}
+@media (max-width:700px){.swipe{display:block}}
+.src{font-size:12.5px;color:var(--muted);font-style:italic;margin:0}
+html[lang="mr"] .src{font-style:normal}
+.src a{color:inherit}
+
+/* detail card */
+.detail{padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.detail>*{animation:rise .45s var(--ease) both}
+.detail>*:nth-child(2){animation-delay:.05s}.detail>*:nth-child(3){animation-delay:.1s}.detail>*:nth-child(4){animation-delay:.15s}.detail>*:nth-child(5){animation-delay:.2s}.detail>*:nth-child(n+6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.who{display:flex;gap:16px;align-items:center}
+.ring{width:86px;height:86px;flex:none;border-radius:50%;border:5px solid var(--ring,var(--blue));display:grid;place-items:center;background:var(--paper-hi);box-shadow:inset 0 0 0 2px var(--ink)}
+.ring b{font-family:var(--f-caps);font-weight:900;font-size:32px;line-height:1}
+.who h3{margin:2px 0 0;font-family:var(--f-serif);font-weight:700;font-size:32px;line-height:1.05}
+html[lang="mr"] .who h3{font-family:var(--f-mr-head);font-weight:400;line-height:1.3}
+.who .alt{color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--ink);color:var(--paper);border-radius:999px;padding:4px 10px;font-family:var(--f-caps);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+html[lang="mr"] .chip{font-family:var(--f-mr);font-weight:600;font-size:13px;letter-spacing:0;text-transform:none;padding:2px 10px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink)}
+.facts div{padding:7px 2px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.facts dt{font-family:var(--f-caps);font-weight:800;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+html[lang="mr"] .facts dt{font-family:var(--f-mr);font-weight:600;font-size:12.5px;letter-spacing:0;text-transform:none}
+.facts dd{margin:1px 0 0;font-family:var(--f-caps);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.facts dd small{font-weight:600;color:var(--muted);font-size:11px}
+.atomrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+@media (max-width:420px){.atomrow{grid-template-columns:1fr}.atomrow svg{justify-self:center}}
+.bohr circle.orb{fill:none;stroke:var(--ink);stroke-opacity:.35;stroke-width:1}
+.bohr .shell{transform-origin:75px 75px;animation:spin linear infinite}
+.bohr .e{fill:var(--blue);stroke:var(--card);stroke-width:1}
+.bohr .nuc{fill:var(--hl);stroke:var(--ink);stroke-width:1.5}
+.bohr text{font-family:var(--f-caps);font-weight:900;font-size:13px;fill:#15171c}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shells{font-family:var(--f-caps);font-weight:700;font-size:13px;line-height:1.6}
+.shells .k{display:inline-flex;align-items:baseline;justify-content:center;gap:3px;min-width:30px;height:24px;line-height:20px;border:1.5px solid var(--ink);border-radius:2px;margin:0 4px 4px 0;padding:0 4px;background:var(--paper-hi)}
+.shells .k small{font-size:9px;color:var(--muted)}
+.quote{border:2px solid var(--ink);border-radius:4px;padding:10px 12px;font-family:var(--f-serif);font-size:15.5px;line-height:1.4;background:var(--paper-hi);position:relative}
+html[lang="mr"] .quote{font-family:var(--f-mr);font-size:16px}
+.quote .tag{display:inline-block;border-radius:2px;padding:1px 7px;margin-bottom:6px;font-family:var(--f-caps);font-weight:800;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--red)}
+.quote .tag.b{background:var(--blue)}
+html[lang="mr"] .quote .tag{font-family:var(--f-mr);font-weight:600;letter-spacing:0;font-size:12px;text-transform:none}
+.trend h4{margin:0 0 6px;font-family:var(--f-caps);font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+html[lang="mr"] .trend h4{font-family:var(--f-mr);font-weight:600;font-size:13px;letter-spacing:0;text-transform:none}
+.bars{display:flex;flex-direction:column;gap:3px}
+.brow{display:grid;grid-template-columns:28px minmax(0,1fr) 64px;gap:8px;align-items:center;border:0;background:none;padding:0;text-align:left}
+.brow .s{font-family:var(--f-caps);font-weight:800;font-size:12px}
+.brow .t{height:13px;position:relative}
+.brow .f{position:absolute;inset:0 auto 0 0;border:1.5px solid var(--ink);border-radius:2px;background:var(--paper-hi);transform-origin:left;animation:grow .6s var(--ease) both}
+.brow.cur .f{background:var(--blue)}
+.brow .v{font-family:var(--f-caps);font-weight:700;font-size:11.5px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.brow.cur .v,.brow.cur .s{color:var(--ink)}
+@keyframes grow{from{transform:scaleX(0)}}
+.cols{display:flex;align-items:flex-end;gap:3px;height:120px;padding-top:4px}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;border:0;background:none;padding:0;gap:3px}
+.col .f{width:100%;border:1.5px solid var(--ink);border-radius:2px 2px 0 0;background:var(--paper-hi);transform-origin:bottom;animation:growy .6s var(--ease) both}
+.col.cur .f{background:var(--blue)}
+.col .s{font-family:var(--f-caps);font-weight:800;font-size:10px;line-height:1}
+.col .na{font-size:9px;color:var(--muted)}
+.cols+.cap{font-family:var(--f-caps);font-weight:700;font-size:11px;color:var(--muted);margin-top:4px}
+@keyframes growy{from{transform:scaleY(0)}}
+.summary{font-size:14.5px;color:var(--muted);margin:0}
+.summary a{color:inherit}
+
+/* quiz */
+.qbar{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;border:2px solid var(--ink);border-radius:10px;background:var(--paper-hi);padding:10px 12px}
+.qbar .q{font-family:var(--f-serif);font-weight:700;font-size:20px;flex:1 1 240px;line-height:1.2}
+html[lang="mr"] .qbar .q{font-family:var(--f-mr-head);font-weight:400;line-height:1.35}
+.qbar .score{font-family:var(--f-caps);font-weight:900;font-size:13px;letter-spacing:.08em}
+.verdict{font-family:var(--f-caps);font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.verdict.ok{color:var(--green)}.verdict.no{color:var(--red)}
+html[lang="mr"] .verdict{font-family:var(--f-mr);letter-spacing:0;font-size:16px}
+.big{font-family:var(--f-serif);font-weight:700;font-size:44px;line-height:1}
+
+/* bottom rail */
+.rail{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--ink);padding:9px max(16px,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px}
+.rail .brand{font-family:var(--f-serif);font-weight:700;font-style:italic;font-size:15px;white-space:nowrap}
+html[lang="mr"] .rail .brand{font-family:var(--f-mr-head);font-style:normal;font-weight:400}
+.steps{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;padding:3px}
+.step{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--paper-hi);font-family:var(--f-caps);font-weight:800;font-size:12px;display:grid;place-items:center;transition:background .3s var(--ease)}
+.step.cur{background:var(--blue);color:#fff;box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.step.ok{background:var(--green);color:#fff}.step.no{background:var(--red);color:#fff}
+.rail .hint{font-size:13px;color:var(--muted);font-style:italic;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[lang="mr"] .rail .hint{font-style:normal}
+@media (max-width:560px){.rail .brand{display:none}}
+footer{font-size:13px;color:var(--muted);border-top:1.5px solid var(--ink);padding-top:10px}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:520px){h1{font-size:34px}.search input{width:110px}.who h3{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow caps" data-t="eyebrow"></div>
+      <h1 id="h1"></h1>
+      <p class="lede" data-t="lede"></p>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Language">
+        <button data-lang="en" aria-pressed="true">EN</button>
+        <button data-lang="mr" class="mr" aria-pressed="false">मराठी</button>
+      </div>
+      <button class="btn iconbtn" id="theme" aria-label="Light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="btn" id="quizBtn" data-t="quiz"></button>
+    </div>
+  </header>
+
+  <nav class="modes" id="modes" aria-label="Colour by"></nav>
+
+  <div class="main">
+    <section class="card tablecard" id="tablecard">
+      <div class="thead">
+        <h2 id="modeTitle"></h2>
+        <label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="find" type="search" autocomplete="off"></label>
+      </div>
+      <div class="qbar" id="qbar" hidden></div>
+      <div class="swipe caps" data-t="swipe"></div>
+      <div class="scroller"><div class="ptable"><div class="pt" id="pt"></div></div></div>
+      <div class="legend" id="legend"></div>
+      <p class="src" id="src"></p>
+    </section>
+    <aside class="card detail" id="detail" aria-live="polite"></aside>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+<div class="rail" id="rail"></div>
+
+<script>
+const E = /*DATA*/;
+const byZ = {}; E.forEach(e => byZ[e.z] = e);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- words ---------- */
+const T = {
+ en:{eyebrow:'SCOPE Science Lab · Open source', h1:'The periodic <mark>table</mark>', lede:'118 elements in order of atomic number. Rows are periods, columns are groups. Click any square.',
+  swipe:'Swipe the table sideways →', quiz:'Quiz mode', quitQuiz:'Exit quiz', colourBy:'Colour by', find:'Find H, 26, iron…',
+  modes:{cat:'Family',metal:'Metal / non-metal',state:'State',block:'Block',val:'Valency',day:'Everyday',m:'Atomic mass',rad:'Atomic radius',eneg:'Electronegativity',dc:'Density',mp:'Melting point'},
+  modeTitle:{cat:'Families of elements',metal:'Metals, non-metals and metalloids',state:'Solid, liquid or gas at 25 °C',block:'s, p, d and f blocks',val:'Valency of the main groups',day:'Elements around Jalihal',m:'Atomic mass (u)',rad:'Atomic radius (pm)',eneg:'Electronegativity (Pauling)',dc:'Density (g/cm³, log scale)',mp:'Melting point (°C)'},
+  cat:{alk:'Alkali metal',ae:'Alkaline earth metal',tm:'Transition metal',ptm:'Post-transition metal',mtl:'Metalloid',nm:'Non-metal',ng:'Noble gas',lan:'Lanthanide',act:'Actinide',unk:'Properties unknown'},
+  metal:{metal:'Metal',metalloid:'Metalloid',nonmetal:'Non-metal',unknown:'Not known'},
+  state:{S:'Solid',L:'Liquid',G:'Gas',U:'Not known'}, block:b=>b+'-block',
+  val:{0:'0',1:'1',2:'2',3:'3',4:'4',x:'Varies (d & f blocks)'},
+  day:{y:'Seen in daily life',n:'Other elements'},
+  z:'Atomic number', mass:'Atomic mass', group:'Group', period:'Period', blk:'Block', st:'State at 25 °C', shells:'Electron shells', conf:'Configuration', valency:'Valency',
+  eneg:'Electronegativity', dens:'Density', mp:'Melting point', bp:'Boiling point', by:'Discovered', rad:'Atomic radius',
+  everyday:'In everyday life', fact:'Did you know?', down:g=>`Down Group ${g}`, across:p=>`Across Period ${p}`, noData:'no data',
+  lowHigh:['low','high'], fblock:'f-block: sits in Group 3 of Period '+'{p}',
+  wiki:'Wikipedia', railBrand:'What the table says', railHint:'Pick a colour mode, then click an element. Arrow keys move around the table.',
+  q:{name:n=>`Find <mark>${n}</mark>`, num:n=>`Find atomic number <mark>${n}</mark>`, pos:(g,p)=>`Find the element in <mark>Group ${g}, Period ${p}</mark>`, fam:(f,p)=>`Find the <mark>${f}</mark> in Period ${p}`},
+  famq:{1:'alkali metal',17:'halogen',18:'noble gas',2:'alkaline earth metal'},
+  lvl:'Level', lvls:['1–20','1–36','All 118'], right:'Correct!', wrong:'Not quite', next:'Next', skip:'Skip', again:'Play again', done:'Quiz complete',
+  scoreOf:(a,b)=>`${a} / ${b}`, outOf:'correct', qIntro:'Ten questions. Names, numbers and colours are hidden — use symbols, groups and periods.',
+  explain:e=>`${e.en} is <b>${e.s}</b> — atomic number ${e.z}, ${e.g?`Group ${e.g}, `:''}Period ${e.p}.`,
+  srcCat:'Data: Periodic-Table-JSON (Bowserinator, CC BY-SA 3.0, from Wikipedia).',
+  foot:'Element data from <a href="https://github.com/Bowserinator/Periodic-Table-JSON">Periodic-Table-JSON</a> (CC BY-SA 3.0, compiled from Wikipedia). Marathi names and everyday notes written for SCOPE — teachers, please check names against the Balbharati Science books. Part of Open Source SCOPE.',
+  unitsU:'u', pm:'pm', gcm:'g/cm³', gL:'g/L', deg:'°C', none:'—', mvar:'varies'},
+ mr:{eyebrow:'स्कोप विज्ञान प्रयोगशाळा · मुक्त स्रोत', h1:'आवर्त <mark>सारणी</mark>', lede:'अणुअंकाच्या क्रमाने ११८ मूलद्रव्ये. आडव्या ओळी म्हणजे आवर्त, उभे स्तंभ म्हणजे गण. कोणत्याही चौकटीवर क्लिक करा.',
+  swipe:'सारणी बाजूला सरकवा →', quiz:'प्रश्नमंजूषा', quitQuiz:'प्रश्नमंजूषा बंद', colourBy:'रंग यानुसार', find:'शोधा: H, २६, लोह…',
+  modes:{cat:'कुटुंब',metal:'धातू / अधातू',state:'अवस्था',block:'खंड',val:'संयुजा',day:'रोजच्या वापरातील',m:'अणुवस्तुमान',rad:'अणुत्रिज्या',eneg:'विद्युत ऋणता',dc:'घनता',mp:'द्रवणांक'},
+  modeTitle:{cat:'मूलद्रव्यांची कुटुंबे',metal:'धातू, अधातू आणि धातुसदृश',state:'२५ °C ला स्थायू, द्रव की वायू',block:'s, p, d आणि f खंड',val:'मुख्य गणांची संयुजा',day:'जालिहाळच्या आसपासची मूलद्रव्ये',m:'अणुवस्तुमान (u)',rad:'अणुत्रिज्या (pm)',eneg:'विद्युत ऋणता (पॉलिंग)',dc:'घनता (g/cm³, लॉग प्रमाण)',mp:'द्रवणांक (°C)'},
+  cat:{alk:'अल्कली धातू',ae:'अल्कधर्मी मृदा धातू',tm:'संक्रमण धातू',ptm:'संक्रमणोत्तर धातू',mtl:'धातुसदृश',nm:'अधातू',ng:'राजवायू',lan:'लँथॅनाइड',act:'ॲक्टिनाइड',unk:'गुणधर्म अज्ञात'},
+  metal:{metal:'धातू',metalloid:'धातुसदृश',nonmetal:'अधातू',unknown:'अज्ञात'},
+  state:{S:'स्थायू',L:'द्रव',G:'वायू',U:'अज्ञात'}, block:b=>b+'-खंड',
+  val:{0:'०',1:'१',2:'२',3:'३',4:'४',x:'बदलती (d व f खंड)'},
+  day:{y:'रोजच्या जीवनात दिसणारी',n:'इतर मूलद्रव्ये'},
+  z:'अणुअंक', mass:'अणुवस्तुमान', group:'गण', period:'आवर्त', blk:'खंड', st:'२५ °C ला अवस्था', shells:'इलेक्ट्रॉन कवचे', conf:'इलेक्ट्रॉन संरूपण', valency:'संयुजा',
+  eneg:'विद्युत ऋणता', dens:'घनता', mp:'द्रवणांक', bp:'उत्कलनांक', by:'शोध', rad:'अणुत्रिज्या',
+  everyday:'रोजच्या जीवनात', fact:'तुम्हाला माहीत आहे का?', down:g=>`गण ${g} मध्ये वरून खाली`, across:p=>`आवर्त ${p} मध्ये डावीकडून उजवीकडे`, noData:'माहिती नाही',
+  lowHigh:['कमी','जास्त'], fblock:'',
+  wiki:'विकिपीडिया', railBrand:'सारणी काय सांगते', railHint:'रंगाचा प्रकार निवडा, मग मूलद्रव्यावर क्लिक करा. बाण-कळांनी सारणीत फिरा.',
+  q:{name:n=>`<mark>${n}</mark> शोधा`, num:n=>`अणुअंक <mark>${n}</mark> असलेले मूलद्रव्य शोधा`, pos:(g,p)=>`<mark>गण ${g}, आवर्त ${p}</mark> मधील मूलद्रव्य शोधा`, fam:(f,p)=>`आवर्त ${p} मधील <mark>${f}</mark> शोधा`},
+  famq:{1:'अल्कली धातू',17:'हॅलोजन',18:'राजवायू',2:'अल्कधर्मी मृदा धातू'},
+  lvl:'पातळी', lvls:['१–२०','१–३६','सर्व ११८'], right:'बरोबर!', wrong:'थोडक्यात चुकले', next:'पुढे', skip:'सोडा', again:'पुन्हा खेळा', done:'प्रश्नमंजूषा पूर्ण',
+  scoreOf:(a,b)=>`${a} / ${b}`, outOf:'बरोबर', qIntro:'दहा प्रश्न. नावे, अंक आणि रंग लपवले आहेत — संज्ञा, गण आणि आवर्त वापरा.',
+  explain:e=>`${e.mr} म्हणजे <b>${e.s}</b> — अणुअंक ${dn(e.z)}, ${e.g?`गण ${dn(e.g)}, `:''}आवर्त ${dn(e.p)}.`,
+  srcCat:'माहिती: Periodic-Table-JSON (Bowserinator, CC BY-SA 3.0, विकिपीडियावरून).',
+  foot:'मूलद्रव्यांची माहिती <a href="https://github.com/Bowserinator/Periodic-Table-JSON">Periodic-Table-JSON</a> (CC BY-SA 3.0, विकिपीडियावरून संकलित). मराठी नावे आणि रोजच्या वापराच्या नोंदी स्कोपसाठी लिहिल्या आहेत — शिक्षकांनी बालभारती विज्ञान पुस्तकांशी नावे तपासावीत. ओपन सोर्स स्कोपचा भाग.',
+  unitsU:'u', pm:'pm', gcm:'g/cm³', gL:'g/L', deg:'°C', none:'—', mvar:'बदलती'}
+};
+let lang = 'en';
+const t = () => T[lang];
+const DEV = '०१२३४५६७८९';
+function dn(v){ const s = String(v); return lang==='mr' ? s.replace(/[0-9]/g, d => DEV[d]) : s; }
+function fmt(v, dp){ if (v==null) return t().none; const n = Number(v); const s = Math.abs(n)>=1000 ? Math.round(n).toLocaleString('en-IN') : (dp==null ? String(+n.toPrecision(4)) : n.toFixed(dp)); return dn(s); }
+const nm = e => lang==='mr' ? e.mr : e.en;
+
+/* ---------- derived properties ---------- */
+function metalType(e){ if (e.c==='unk') return 'unknown'; if (e.c==='mtl') return 'metalloid'; if (e.c==='nm'||e.c==='ng') return 'nonmetal'; return 'metal'; }
+function valency(e){ const g=e.g; if (!g || e.y>7) return null; return ({1:1,2:2,13:3,14:4,15:3,16:2,17:1,18:0})[g] ?? null; }
+const toC = k => k==null ? null : k - 273.15;
+const NUM = {
+  m:   {get:e=>e.m},
+  rad: {get:e=>e.rad},
+  eneg:{get:e=>e.eneg},
+  dc:  {get:e=>e.dc, log:true},
+  mp:  {get:e=>toC(e.mp)},
+};
+const CATS = {
+  cat:  {keys:['alk','ae','tm','ptm','mtl','nm','ng','lan','act','unk'], key:e=>e.c, col:k=>`var(--c-${k})`},
+  metal:{keys:['metal','metalloid','nonmetal','unknown'], key:metalType, col:k=>`var(--m-${k})`},
+  state:{keys:['S','L','G','U'], key:e=>e.ph, col:k=>`var(--s-${k})`},
+  block:{keys:['s','p','d','f'], key:e=>e.b, col:k=>`var(--b-${k})`},
+  val:  {keys:['1','2','3','4','0','x'], key:e=>{const v=valency(e); return v==null?'x':String(v);}, col:k=>({'1':'var(--c-alk)','2':'var(--c-ae)','3':'var(--c-ptm)','4':'var(--c-mtl)','0':'var(--c-ng)','x':'var(--paper)'})[k]},
+  day:  {keys:['y','n'], key:e=>e.day?'y':'n', col:k=>k==='y'?'var(--hl)':'var(--paper)'},
+};
+const MODES = ['cat','metal','state','block','val','day','m','rad','eneg','dc','mp'];
+
+/* ---------- state ---------- */
+let mode = 'cat', sel = 26, off = new Set(), quiz = null;
+const $ = s => document.querySelector(s);
+const pt = $('#pt');
+const tiles = {};
+
+/* ---------- build grid ---------- */
+function buildGrid(){
+  const frag = document.createDocumentFragment();
+  frag.appendChild(Object.assign(document.createElement('div'),{className:'lab'}));
+  for (let g=1; g<=18; g++){ const d=document.createElement('div'); d.className='lab'; d.dataset.g=g; d.style.gridColumn=g+1; d.style.gridRow=1; frag.appendChild(d); }
+  for (let p=1; p<=7; p++){ const d=document.createElement('div'); d.className='lab'; d.dataset.p=p; d.style.gridColumn=1; d.style.gridRow=p+1; frag.appendChild(d); }
+  [[6,'57–71'],[7,'89–103']].forEach(([p,txt])=>{ const d=document.createElement('div'); d.className='ph'; d.dataset.ph=txt; d.style.gridColumn=4; d.style.gridRow=p+1; frag.appendChild(d); });
+  E.forEach(e=>{
+    const b = document.createElement('button');
+    b.className='el'; b.dataset.z=e.z; b.style.gridColumn=e.x+1; b.style.gridRow=e.y+1;
+    b.innerHTML = `<span class="z"></span><span class="sy">${e.s}</span><span class="nm"></span><span class="badge"></span>`;
+    b.addEventListener('click', ()=> quiz ? answer(e.z) : select(e.z));
+    tiles[e.z]=b; frag.appendChild(b);
+  });
+  pt.appendChild(frag);
+  pt.addEventListener('keydown', ev=>{
+    const z = +ev.target.dataset.z; if (!z) return;
+    const e = byZ[z]; let dx=0, dy=0;
+    if (ev.key==='ArrowRight') dx=1; else if (ev.key==='ArrowLeft') dx=-1; else if (ev.key==='ArrowDown') dy=1; else if (ev.key==='ArrowUp') dy=-1; else return;
+    ev.preventDefault();
+    let x=e.x, y=e.y;
+    for (let i=0;i<20;i++){ x+=dx; y+=dy; if (y===8) y+=dy; const n=E.find(o=>o.x===x&&o.y===y); if (n){ tiles[n.z].focus(); if(!quiz) select(n.z); break; } if (x<1||x>18||y<1||y>10) break; }
+  });
+}
+
+/* ---------- colouring ---------- */
+function rangeOf(k){ const vals=E.map(NUM[k].get).filter(v=>v!=null && (!NUM[k].log||v>0)).map(v=>NUM[k].log?Math.log10(v):v); return [Math.min(...vals), Math.max(...vals)]; }
+function paint(){
+  const qOn = !!quiz;
+  const cat = CATS[mode], num = NUM[mode];
+  const rg = num ? rangeOf(mode) : null;
+  E.forEach(e=>{
+    const b = tiles[e.z];
+    b.querySelector('.z').textContent = dn(e.z);
+    b.querySelector('.nm').textContent = nm(e);
+    const badge = b.querySelector('.badge'); badge.textContent = '';
+    b.classList.remove('dim','dark','nodata');
+    b.setAttribute('aria-label', `${nm(e)}, ${e.s}, ${t().z} ${e.z}`);
+    if (qOn){ b.style.setProperty('--tile','var(--card)'); return; }
+    if (cat){
+      const k = cat.key(e), c = cat.col(k);
+      b.style.setProperty('--tile', `color-mix(in srgb, ${c} ${mode==='day'||mode==='val'&&k==='x'?100:72}%, var(--card))`);
+      if (off.size && !off.has(k)) b.classList.add('dim');
+      if (mode==='val' && k!=='x') badge.textContent = dn(k);
+      if (mode==='day' && k==='n') b.classList.add('dim');
+    } else {
+      let v = num.get(e);
+      if (v==null || (num.log && v<=0)){ b.style.setProperty('--tile','var(--card)'); b.classList.add('nodata'); return; }
+      if (num.log) v = Math.log10(v);
+      const f = (v-rg[0])/(rg[1]-rg[0]);
+      const p = Math.round(8 + f*88);
+      b.style.setProperty('--tile', `color-mix(in srgb, var(--blue) ${p}%, var(--card))`);
+    }
+  });
+  document.querySelectorAll('.lab[data-g]').forEach(d=>d.textContent=dn(d.dataset.g));
+  document.querySelectorAll('.lab[data-p]').forEach(d=>d.textContent=dn(d.dataset.p));
+  document.querySelectorAll('.ph').forEach(d=>d.textContent=dn(d.dataset.ph));
+  legend();
+}
+function legend(){
+  const L = $('#legend'); L.innerHTML='';
+  if (quiz) { L.hidden = true; $('#src').hidden = true; return; }
+  L.hidden=false; $('#src').hidden=false;
+  const cat = CATS[mode];
+  if (cat){
+    const names = mode==='block' ? Object.fromEntries(cat.keys.map(k=>[k,t().block(k)])) : t()[mode];
+    cat.keys.forEach(k=>{
+      const n = E.filter(e=>cat.key(e)===k).length;
+      const b = document.createElement('button'); b.className='lchip'+(off.size&&!off.has(k)?' off':'');
+      b.innerHTML = `<i style="background:color-mix(in srgb, ${cat.col(k)} 72%, var(--card))"></i>${names[k]} <span class="num" style="opacity:.6">${dn(n)}</span>`;
+      if (mode!=='day') b.onclick = ()=>{ off.has(k)?off.delete(k):off.add(k); paint(); };
+      L.appendChild(b);
+    });
+  } else {
+    const rg = rangeOf(mode), lg = NUM[mode].log;
+    const lo = lg ? 10**rg[0] : rg[0], hi = lg ? 10**rg[1] : rg[1];
+    L.innerHTML = `<div class="ramp"><span>${fmt(lo)}</span><span class="bar" style="background:linear-gradient(90deg,color-mix(in srgb,var(--blue) 8%,var(--card)),var(--blue))"></span><span>${fmt(hi)}</span>
+      <span class="lchip" style="padding:0"><i class="nodata" style="background-image:repeating-linear-gradient(45deg,transparent 0 3px,var(--muted) 3px 4px)"></i>${t().noData}</span></div>`;
+  }
+  $('#src').innerHTML = t().srcCat;
+}
+
+/* ---------- detail ---------- */
+function bohr(sh){
+  const n=sh.length, r0=20, step=(70-r0)/Math.max(n,1);
+  let s=`<svg class="bohr" viewBox="0 0 150 150" width="150" height="150" aria-hidden="true"><circle class="nuc" cx="75" cy="75" r="${r0-6}"/>`;
+  sh.forEach((c,i)=>{
+    const r=r0+step*(i+1)-2;
+    s+=`<circle class="orb" cx="75" cy="75" r="${r}"/><g class="shell" style="animation-duration:${14+i*6}s;animation-direction:${i%2?'reverse':'normal'}">`;
+    const dot = c>18?1.6:c>8?2.2:3;
+    for(let k=0;k<c;k++){ const a=2*Math.PI*k/c - Math.PI/2; s+=`<circle class="e" cx="${(75+r*Math.cos(a)).toFixed(1)}" cy="${(75+r*Math.sin(a)).toFixed(1)}" r="${dot}"/>`; }
+    s+='</g>';
+  });
+  return s+'</svg>';
+}
+const SHELL='KLMNOPQ';
+function trendKey(){ return NUM[mode] ? mode : 'rad'; }
+function bars(list, cur, key){
+  const get = NUM[key].get, vals = list.map(get).filter(v=>v!=null);
+  const max = Math.max(...vals.map(Math.abs), 1e-9);
+  return `<div class="bars">${list.map(o=>{ const v=get(o); const w = v==null?0:Math.max(2,Math.abs(v)/max*100);
+    return `<button class="brow${o.z===cur?' cur':''}" data-go="${o.z}"><span class="s">${o.s}</span><span class="t">${v==null?'':`<span class="f" style="width:${w}%"></span>`}</span><span class="v">${v==null?t().noData:fmt(v)}</span></button>`; }).join('')}</div>`;
+}
+function cols(list, cur, key){
+  const get = NUM[key].get, vals = list.map(get).filter(v=>v!=null);
+  const max = Math.max(...vals.map(Math.abs), 1e-9), ce = byZ[cur], cv = get(ce);
+  return `<div class="cols">${list.map(o=>{ const v=get(o); const h = v==null?0:Math.max(3,Math.abs(v)/max*100);
+    return `<button class="col${o.z===cur?' cur':''}" data-go="${o.z}" title="${o.s}: ${v==null?t().noData:fmt(v)}">${v==null?'<span class="na">–</span>':`<span class="f" style="height:calc(${h}% - 16px)"></span>`}<span class="s">${o.s}</span></button>`; }).join('')}</div>
+    <div class="cap">${ce.s}: ${cv==null?t().noData:fmt(cv)}</div>`;
+}
+function select(z){
+  sel = z; const e = byZ[z];
+  Object.values(tiles).forEach(b=>b.classList.remove('sel')); tiles[z].classList.add('sel');
+  renderDetail();
+}
+function renderDetail(extra){
+  const e = byZ[sel], L=t(), D=$('#detail');
+  const ringCol = `var(--c-${e.c})`;
+  const v = valency(e);
+  const dens = e.d==null ? L.none : `${fmt(e.d)} <small>${e.du==='g/L'?L.gL:L.gcm}</small>`;
+  const tk = trendKey();
+  const grp = e.g ? E.filter(o=>o.g===e.g && o.y<=7).sort((a,b)=>a.z-b.z) : null;
+  const per = E.filter(o=>o.p===e.p && (e.y<=7 ? o.y<=7 : o.y===e.y)).sort((a,b)=>a.x-b.x);
+  const alt = lang==='mr' ? (e.mra ? `${e.mra} · ${e.en}` : e.en) : e.mr;
+  D.innerHTML = `
+    ${extra||''}
+    <div class="eyebrow caps">${L.z} ${dn(e.z)} · ${e.g?`${L.group} ${dn(e.g)} · `:''}${L.period} ${dn(e.p)}</div>
+    <div class="who"><div class="ring" style="--ring:${ringCol}"><b>${e.s}</b></div>
+      <div><h3>${nm(e)}</h3><div class="alt">${alt}</div></div></div>
+    <div class="chips"><span class="chip">${L.cat[e.c]}</span><span class="chip">${L.state[e.ph]}</span><span class="chip">${L.block(e.b)}</span><span class="chip">${L.metal[metalType(e)]}</span></div>
+    <div class="atomrow">${bohr(e.sh)}
+      <div><div class="trend"><h4>${L.shells}</h4></div><div class="shells">${e.sh.map((c,i)=>`<span class="k"><small>${SHELL[i]}</small>${dn(c)}</span>`).join('')}</div>
+      <div class="trend" style="margin-top:6px"><h4>${L.conf}</h4></div><div class="shells">${e.cf.replace(/(\d)([spdf])(\d+)/g,'$1$2<sup>$3</sup>')}</div></div></div>
+    <dl class="facts" style="margin:0">
+      <div><dt>${L.mass}</dt><dd>${fmt(e.m)} <small>${L.unitsU}</small></dd></div>
+      <div><dt>${L.valency}</dt><dd>${v==null?L.mvar:dn(v)}</dd></div>
+      <div><dt>${L.rad}</dt><dd>${e.rad==null?L.none:`${fmt(e.rad)} <small>${L.pm}</small>`}</dd></div>
+      <div><dt>${L.eneg}</dt><dd>${fmt(e.eneg)}</dd></div>
+      <div><dt>${L.dens}</dt><dd>${dens}</dd></div>
+      <div><dt>${L.mp} / ${L.bp}</dt><dd>${e.mp==null?L.none:fmt(toC(e.mp),0)} / ${e.bp==null?L.none:fmt(toC(e.bp),0)} <small>${L.deg}</small></dd></div>
+    </dl>
+    ${e.day?`<div class="quote"><span class="tag">${L.everyday}</span><br>${e.day[lang==='mr'?1:0]}</div>`:''}
+    ${e.fact?`<div class="quote"><span class="tag b">${L.fact}</span><br>${e.fact[lang==='mr'?1:0]}</div>`:''}
+    ${grp?`<div class="trend"><h4>${L.down(dn(e.g))} · ${L.modes[tk]}</h4>${bars(grp,e.z,tk)}</div>`:''}
+    <div class="trend"><h4>${L.across(dn(e.p))} · ${L.modes[tk]}</h4>${cols(per,e.z,tk)}</div>
+    ${lang==='en'?`<p class="summary">${e.sum} <a href="${e.wiki}" target="_blank" rel="noopener">${L.wiki}</a>${e.by?` · ${L.by}: ${e.by}`:''}</p>`:''}
+  `;
+  D.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ if(!quiz) select(+b.dataset.go); });
+}
+
+/* ---------- modes nav ---------- */
+function renderModes(){
+  const M=$('#modes'); M.innerHTML=`<span class="lbl caps">${t().colourBy}</span>`;
+  MODES.forEach(k=>{ const b=document.createElement('button'); b.textContent=t().modes[k]; b.setAttribute('aria-pressed', k===mode); b.disabled=!!quiz;
+    b.onclick=()=>{ mode=k; off.clear(); renderModes(); paint(); $('#modeTitle').textContent=t().modeTitle[mode]; renderDetail(); }; M.appendChild(b); });
+}
+
+/* ---------- search ---------- */
+function norm(s){ return s.toLowerCase().normalize('NFC').replace(/[०-९]/g,d=>DEV.indexOf(d)).trim(); }
+$('#find').addEventListener('input', ev=>{
+  const q = norm(ev.target.value); if (!q || quiz) return;
+  let hit = E.find(e=>String(e.z)===q) || E.find(e=>e.s.toLowerCase()===q) || E.find(e=>e.en.toLowerCase().startsWith(q)) || E.find(e=>e.mr.startsWith(q)||(e.mra||'').toLowerCase().startsWith(q));
+  if (hit){ select(hit.z); tiles[hit.z].scrollIntoView({block:'nearest',inline:'center',behavior:RM?'auto':'smooth'}); }
+});
+
+/* ---------- quiz ---------- */
+const POOLS=[20,36,118];
+function makeQuestions(level){
+  const max=POOLS[level], pool=E.filter(e=>e.z<=max), qs=[], used=new Set();
+  const types=['name','num','pos','fam','name','pos','num','name','fam','pos'];
+  for (const ty of types){
+    let e, tries=0;
+    do{
+      if (ty==='fam'){ const fams=[1,17,18,2]; const g=fams[Math.floor(Math.random()*fams.length)]; const c=pool.filter(o=>o.g===g && o.y<=7); e=c[Math.floor(Math.random()*c.length)]; }
+      else e=pool[Math.floor(Math.random()*pool.length)];
+      tries++;
+    } while((!e || used.has(e.z) || (ty==='pos' && !e.g)) && tries<60);
+    used.add(e.z); qs.push({ty, z:e.z, res:null});
+  }
+  return qs;
+}
+function qText(q){ const e=byZ[q.z], L=t();
+  if (q.ty==='name') return L.q.name(nm(e));
+  if (q.ty==='num') return L.q.num(dn(e.z));
+  if (q.ty==='pos') return L.q.pos(dn(e.g), dn(e.p));
+  return L.q.fam(L.famq[e.g], dn(e.p)); }
+function startQuiz(level=quiz?.level??0){
+  quiz={level, qs:makeQuestions(level), i:0, score:0, answered:false};
+  document.body.classList.add('quiz-on'); $('#quizBtn').classList.add('on');
+  clearMarks(); Object.values(tiles).forEach(b=>b.classList.remove('sel'));
+  renderModes(); paint(); renderQuiz();
+  $('#detail').innerHTML = `<div class="eyebrow caps">${t().quiz}</div><p class="summary" style="font-size:16px">${t().qIntro}</p>`;
+}
+function stopQuiz(){ quiz=null; document.body.classList.remove('quiz-on'); $('#quizBtn').classList.remove('on'); clearMarks(); $('#qbar').hidden=true; renderModes(); paint(); select(sel); renderRail(); }
+function clearMarks(){ Object.values(tiles).forEach(b=>b.classList.remove('right','wrong','reveal')); }
+function renderQuiz(){
+  const Q=$('#qbar'), L=t(); Q.hidden=false;
+  if (quiz.i>=quiz.qs.length){
+    Q.innerHTML=`<div class="q">${L.done}</div><span class="score">${L.scoreOf(dn(quiz.score),dn(quiz.qs.length))} ${L.outOf}</span><button class="btn" id="qAgain">${L.again}</button>`;
+    $('#qAgain').onclick=()=>startQuiz();
+    $('#detail').innerHTML=`<div class="eyebrow caps">${L.done}</div><div class="big">${dn(quiz.score)}<span style="font-size:.5em;color:var(--muted)"> / ${dn(quiz.qs.length)}</span></div>`;
+    renderRail(); return;
+  }
+  const q=quiz.qs[quiz.i];
+  Q.innerHTML=`<div class="seg" role="group" aria-label="${L.lvl}">${L.lvls.map((x,i)=>`<button data-lv="${i}" aria-pressed="${i===quiz.level}">${x}</button>`).join('')}</div>
+    <div class="q">${qText(q)}</div><span class="score">${L.scoreOf(dn(quiz.score),dn(quiz.i+(quiz.answered?1:0)))}</span>
+    <button class="btn" id="qNext">${quiz.answered?L.next:L.skip}</button>`;
+  Q.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>startQuiz(+b.dataset.lv));
+  $('#qNext').onclick=next;
+  renderRail();
+}
+function answer(z){
+  if (!quiz || quiz.answered || quiz.i>=quiz.qs.length) return;
+  const q=quiz.qs[quiz.i], ok = z===q.z; quiz.answered=true; q.res=ok?'ok':'no';
+  if (ok){ quiz.score++; tiles[z].classList.add('right'); }
+  else { tiles[z].classList.add('wrong'); tiles[q.z].classList.add('reveal'); }
+  sel=q.z;
+  const e=byZ[q.z];
+  renderDetail(`<div class="verdict ${ok?'ok':'no'}">${ok?t().right:t().wrong}</div><p class="summary" style="font-size:15px;color:var(--ink)">${t().explain(e)}</p>`);
+  renderQuiz();
+}
+function next(){ if(!quiz.answered) quiz.qs[quiz.i].res='no'; quiz.i++; quiz.answered=false; clearMarks(); renderQuiz(); }
+$('#quizBtn').onclick=()=>{ quiz ? stopQuiz() : startQuiz(); $('#quizBtn').textContent = quiz ? t().quitQuiz : t().quiz; };
+
+/* ---------- rail ---------- */
+function renderRail(){
+  const R=$('#rail'), L=t();
+  if (!quiz){ R.innerHTML=`<span class="brand">${L.railBrand}</span><span class="hint">${L.railHint}</span>`; return; }
+  R.innerHTML=`<span class="brand">${L.railBrand}</span><div class="steps">${quiz.qs.map((q,i)=>`<span class="step${i===quiz.i?' cur':''}${q.res?' '+q.res:''}">${dn(i+1)}</span>`).join('')}</div>`;
+}
+
+/* ---------- language / theme ---------- */
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang));
+  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t()[n.dataset.t]);
+  $('#h1').innerHTML = t().h1; $('#find').placeholder=t().find; $('#foot').innerHTML=t().foot;
+  $('#quizBtn').textContent = quiz ? t().quitQuiz : t().quiz;
+  $('#modeTitle').textContent = t().modeTitle[mode];
+  renderModes(); paint(); renderRail();
+  if (quiz) renderQuiz(); else renderDetail();
+  try{ localStorage.setItem('scope-pt-lang', lang); }catch(_){}
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{ lang=b.dataset.lang; applyLang(); });
+$('#theme').onclick=()=>{
+  const root=document.documentElement, dark = root.dataset.theme ? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+};
+
+/* ---------- go ---------- */
+try{ const l=localStorage.getItem('scope-pt-lang'); if (l==='mr'||l==='en') lang=l; }catch(_){}
+buildGrid(); applyLang(); select(sel);
+</script>
+</body>
+</html>
