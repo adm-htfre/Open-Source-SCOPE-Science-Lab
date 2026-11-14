@@ -2,6 +2,8 @@
 
 Interactive science teaching tools for SCOPE school (Yerala Project Society, Jalihal), in the same paper-and-highlighter style as the [Geography Lab](https://github.com/adm-htfre/Open-Source-SCOPE-Geography-Lab). Open `index.html` in any browser: it is one self-contained file, so it works offline and can be hosted on GitHub Pages.
 
+Give it a shot here - https://adm-htfre.github.io/Open-Source-SCOPE-Science-Lab/
+
 ## Periodic table (`index.html`)
 
 - All 118 elements, with group and period numbers, and the lanthanide/actinide rows below.
