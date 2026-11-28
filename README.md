@@ -27,3 +27,42 @@ Notes: melting/boiling points are converted from kelvin; elements 100–118 are 
 ```
 python3 scripts/build.py   # reads data/*.json + scripts/template.html, writes index.html and data/elements.json
 ```
+
+## Bug Reporting Pipeline
+
+Users and testers can record and report issues directly from the app:
+
+1. Click the **🐞 Report Bug** (or **🐞 त्रुटी नोंदवा** in Marathi) button in the header.
+2. Select whether to include microphone audio to narrate the issue verbally.
+3. Click **Start Recording** and choose the screen/window to share.
+4. Reproduce the bug. A floating indicator shows live recording status with timer, stop, and cancel controls.
+5. Click **Stop & Review** to review the recorded video preview, add an issue title and summary, and choose priority (`Low`, `Medium`, `High 🔥`).
+6. Click **Submit to Notion** to create a ticket in Notion containing:
+   - Issue title and priority
+   - Problem summary
+   - Screen and audio recording reference/link
+   - Automatic environment telemetry (selected element, color mode, quiz state, language, theme, viewport, screen resolution, user agent)
+   - Recent browser console logs and errors
+
+### Running the Bug Server
+
+The repository includes a zero-dependency Python backend server:
+
+```bash
+# 1. Copy environment template
+cp .env.example .env
+
+# 2. Add your Notion integration token to .env (database ID defaults to Team Tasks):
+#    NOTION_TOKEN=secret_...
+
+# 3. Start the server
+python3 scripts/bug_server.py
+```
+
+- Recordings are stored in `bug-reports/recordings/`.
+- Report metadata is stored in `bug-reports/reports/`.
+- When `NOTION_TOKEN` is present, tickets are created in Notion automatically.
+- If offline or server is stopped, users can download the `.webm` recording and copy a pre-formatted Markdown bug report with one click.
+- For batch syncing saved reports to Notion later, run `python3 scripts/sync_bugs_to_notion.py`.
+- For serverless deployments (e.g. Vercel), see `api/bug-report.js`.
+

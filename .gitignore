@@ -1,2 +1,7 @@
 .DS_Store
 2.token.md
+.env
+bug-reports/recordings/*
+!bug-reports/recordings/.gitkeep
+bug-reports/reports/*
+!bug-reports/reports/.gitkeep
