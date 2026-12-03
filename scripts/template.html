@@ -218,6 +218,36 @@ footer{font-size:13px;color:var(--muted);border-top:1.5px solid var(--ink);paddi
 footer a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:520px){h1{font-size:34px}.search input{width:110px}.who h3{font-size:26px}}
+
+/* bug reporting */
+.bug-bar{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--ink);border-radius:30px;padding:8px 18px;box-shadow:var(--shadow);animation:rise .3s var(--ease)}
+.bug-dot{width:12px;height:12px;border-radius:50%;background:var(--red);animation:pulse-red 1s infinite alternate}
+@keyframes pulse-red{0%{opacity:1;transform:scale(1)}100%{opacity:.25;transform:scale(1.25)}}
+.bug-time{font-family:var(--f-caps);font-weight:800;font-size:14px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.bug-modal-overlay{position:fixed;inset:0;background:rgba(21,23,28,.65);backdrop-filter:blur(3px);z-index:100;display:grid;place-items:center;padding:16px;overflow-y:auto}
+.bug-modal{background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:var(--shadow);width:100%;max-width:580px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;animation:rise .25s var(--ease)}
+.bug-header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:2px solid var(--ink);background:var(--paper-hi)}
+.bug-header h3{margin:0;font-family:var(--f-serif);font-weight:700;font-size:20px}
+html[lang="mr"] .bug-header h3{font-family:var(--f-mr-head);font-weight:400}
+.bug-body{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.bug-preview{width:100%;max-height:220px;background:#000;border:1.5px solid var(--ink);border-radius:8px;object-fit:contain}
+.bug-field{display:flex;flex-direction:column;gap:5px}
+.bug-field label{font-family:var(--f-caps);font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+html[lang="mr"] .bug-field label{font-family:var(--f-mr);font-weight:700;text-transform:none;font-size:13px}
+.bug-input,.bug-textarea,.bug-select{border:2px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--paper-hi);font-family:inherit;font-size:14px;color:var(--ink);outline:none}
+.bug-input:focus,.bug-textarea:focus,.bug-select:focus{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.bug-textarea{min-height:70px;resize:vertical}
+.bug-diag-box{border:1.5px dashed var(--muted);border-radius:8px;padding:8px 12px;background:var(--paper);font-size:12px;color:var(--muted)}
+.bug-diag-summary{cursor:pointer;font-family:var(--f-caps);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+html[lang="mr"] .bug-diag-summary{font-family:var(--f-mr);text-transform:none;font-size:13px}
+.bug-diag-content{margin-top:8px;display:flex;flex-direction:column;gap:3px;font-family:monospace;font-size:11.5px}
+.bug-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-top:1.5px solid var(--ink);background:var(--paper-hi);flex-wrap:wrap}
+.bug-footer-actions{display:flex;gap:8px;flex-wrap:wrap}
+.bug-status-box{padding:10px 14px;border-radius:8px;border:2px solid var(--ink);display:none;font-size:13px}
+.bug-status-box.active{display:block}
+.bug-status-box.submitting{background:var(--hl);color:var(--ink)}
+.bug-status-box.success{background:color-mix(in srgb,var(--green) 25%,var(--card));border-color:var(--green);color:var(--ink)}
+.bug-status-box.error{background:color-mix(in srgb,var(--red) 25%,var(--card));border-color:var(--red);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -235,6 +265,7 @@ footer a{color:inherit}
       </div>
       <button class="btn iconbtn" id="theme" aria-label="Light or dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       <button class="btn" id="quizBtn" data-t="quiz"></button>
+      <button class="btn" id="bugBtn" data-t="reportBug" title="Record screen & audio to report an issue"></button>
     </div>
   </header>
 
@@ -258,6 +289,85 @@ footer a{color:inherit}
   <footer id="foot"></footer>
 </div>
 <div class="rail" id="rail"></div>
+
+<!-- Bug Reporting UI -->
+<div id="bugRecordBar" class="bug-bar" hidden>
+  <div class="bug-dot"></div>
+  <span class="bug-time" id="bugRecordTime">00:00</span>
+  <button class="btn on" id="bugStopBtn" style="padding:4px 10px;font-size:11px" data-t="stopRecording"></button>
+  <button class="btn" id="bugCancelBtn" style="padding:4px 10px;font-size:11px" data-t="cancelRecording"></button>
+</div>
+
+<div id="bugModalOverlay" class="bug-modal-overlay" hidden>
+  <!-- Prompt Modal -->
+  <div id="bugPromptModal" class="bug-modal" hidden>
+    <div class="bug-header">
+      <h3 id="bugPromptTitle"></h3>
+      <button class="btn iconbtn" id="bugPromptClose" aria-label="Close" style="width:30px;height:30px">✕</button>
+    </div>
+    <div class="bug-body">
+      <p id="bugPromptDesc" style="margin:0;font-size:14.5px;color:var(--muted)"></p>
+      <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;margin-top:4px">
+        <input type="checkbox" id="bugAudioCheck" checked style="width:18px;height:18px">
+        <span id="bugAudioLabel"></span>
+      </label>
+    </div>
+    <div class="bug-footer">
+      <button class="btn" id="bugPromptCancel" data-t="cancel"></button>
+      <button class="btn on" id="bugPromptStart" data-t="startRecording"></button>
+    </div>
+  </div>
+
+  <!-- Review Modal -->
+  <div id="bugReviewModal" class="bug-modal" hidden>
+    <div class="bug-header">
+      <h3 id="bugReviewTitle"></h3>
+      <button class="btn iconbtn" id="bugReviewClose" aria-label="Close" style="width:30px;height:30px">✕</button>
+    </div>
+    <div class="bug-body">
+      <div id="bugStatusBox" class="bug-status-box"></div>
+      <video id="bugPreviewVideo" class="bug-preview" controls playsinline></video>
+      <div class="bug-field">
+        <label for="bugTitleInput" id="bugTitleLbl"></label>
+        <input type="text" id="bugTitleInput" class="bug-input">
+      </div>
+      <div class="bug-field">
+        <label for="bugSummaryInput" id="bugSummaryLbl"></label>
+        <textarea id="bugSummaryInput" class="bug-textarea"></textarea>
+      </div>
+      <div class="bug-field">
+        <label for="bugPrioritySelect" id="bugPriorityLbl"></label>
+        <select id="bugPrioritySelect" class="bug-select">
+          <option value="Low">Low</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="High 🔥">High 🔥</option>
+        </select>
+      </div>
+      <details class="bug-diag-box">
+        <summary class="bug-diag-summary" id="bugDiagLbl"></summary>
+        <div id="bugDiagContent" class="bug-diag-content"></div>
+      </details>
+      <details class="bug-diag-box">
+        <summary class="bug-diag-summary" id="bugSettingsLbl"></summary>
+        <div style="margin-top:6px;display:flex;flex-direction:column;gap:4px">
+          <label style="font-size:11px;color:var(--muted)">Notion Bug API URL:</label>
+          <input type="text" id="bugEndpointInput" class="bug-input" style="font-size:12px;padding:4px 8px">
+          <small style="font-size:10.5px;color:var(--muted)">Default: http://localhost:8787/api/bug-report (run <code>python3 scripts/bug_server.py</code>)</small>
+        </div>
+      </details>
+    </div>
+    <div class="bug-footer">
+      <div class="bug-footer-actions">
+        <button class="btn" id="bugDownloadBtn" data-t="downloadVideo"></button>
+        <button class="btn" id="bugCopyBtn" data-t="copyReport"></button>
+      </div>
+      <div class="bug-footer-actions">
+        <button class="btn" id="bugReviewCancel" data-t="cancel"></button>
+        <button class="btn on" id="bugSubmitBtn" data-t="submitNotion"></button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 const E = /*DATA*/;
@@ -287,7 +397,15 @@ const T = {
   explain:e=>`${e.en} is <b>${e.s}</b> — atomic number ${e.z}, ${e.g?`Group ${e.g}, `:''}Period ${e.p}.`,
   srcCat:'Data: Periodic-Table-JSON (Bowserinator, CC BY-SA 3.0, from Wikipedia).',
   foot:'Element data from <a href="https://github.com/Bowserinator/Periodic-Table-JSON">Periodic-Table-JSON</a> (CC BY-SA 3.0, compiled from Wikipedia). Marathi names and everyday notes written for SCOPE — teachers, please check names against the Balbharati Science books. Part of Open Source SCOPE.',
-  unitsU:'u', pm:'pm', gcm:'g/cm³', gL:'g/L', deg:'°C', none:'—', mvar:'varies'},
+  unitsU:'u', pm:'pm', gcm:'g/cm³', gL:'g/L', deg:'°C', none:'—', mvar:'varies',
+  reportBug:'🐞 Report Bug', recording:'Recording', stopRecording:'⏹ Stop & Review', cancelRecording:'✕ Cancel',
+  promptBugTitle:'🐞 Report an Issue', promptBugDesc:'Record your screen while reproducing the issue. A Notion ticket will be created with your recording and diagnostics.',
+  audioLabel:'🎙️ Include microphone voice recording to explain verbally', startRecording:'⏺ Start Recording', cancel:'Cancel',
+  reviewBugTitle:'🐞 Submit Bug Report', issueTitle:'Issue Title', whatWentWrong:'What went wrong?', priority:'Priority',
+  diagnostics:'🔍 Environment Diagnostics', settings:'⚙️ Endpoint Settings', downloadVideo:'⬇ Video (.webm)', copyReport:'📋 Copy Report',
+  submitNotion:'🚀 Submit to Notion', submittingNotion:'Creating Notion ticket...', ticketCreated:'✅ Ticket created in Notion:',
+  openNotion:'Open in Notion ↗', savedLocally:'💾 Saved locally to bug-reports/. Start bug_server.py with NOTION_TOKEN to sync automatically.',
+  endpointError:'Could not connect to bug reporting server. Ensure python3 scripts/bug_server.py is running, or download the recording directly.'},
  mr:{eyebrow:'स्कोप विज्ञान प्रयोगशाळा · मुक्त स्रोत', h1:'आवर्त <mark>सारणी</mark>', lede:'अणुअंकाच्या क्रमाने ११८ मूलद्रव्ये. आडव्या ओळी म्हणजे आवर्त, उभे स्तंभ म्हणजे गण. कोणत्याही चौकटीवर क्लिक करा.',
   swipe:'सारणी बाजूला सरकवा →', quiz:'प्रश्नमंजूषा', quitQuiz:'प्रश्नमंजूषा बंद', colourBy:'रंग यानुसार', find:'शोधा: H, २६, लोह…',
   modes:{cat:'कुटुंब',metal:'धातू / अधातू',state:'अवस्था',block:'खंड',val:'संयुजा',day:'रोजच्या वापरातील',m:'अणुवस्तुमान',rad:'अणुत्रिज्या',eneg:'विद्युत ऋणता',dc:'घनता',mp:'द्रवणांक'},
@@ -309,7 +427,15 @@ const T = {
   explain:e=>`${e.mr} म्हणजे <b>${e.s}</b> — अणुअंक ${dn(e.z)}, ${e.g?`गण ${dn(e.g)}, `:''}आवर्त ${dn(e.p)}.`,
   srcCat:'माहिती: Periodic-Table-JSON (Bowserinator, CC BY-SA 3.0, विकिपीडियावरून).',
   foot:'मूलद्रव्यांची माहिती <a href="https://github.com/Bowserinator/Periodic-Table-JSON">Periodic-Table-JSON</a> (CC BY-SA 3.0, विकिपीडियावरून संकलित). मराठी नावे आणि रोजच्या वापराच्या नोंदी स्कोपसाठी लिहिल्या आहेत — शिक्षकांनी बालभारती विज्ञान पुस्तकांशी नावे तपासावीत. ओपन सोर्स स्कोपचा भाग.',
-  unitsU:'u', pm:'pm', gcm:'g/cm³', gL:'g/L', deg:'°C', none:'—', mvar:'बदलती'}
+  unitsU:'u', pm:'pm', gcm:'g/cm³', gL:'g/L', deg:'°C', none:'—', mvar:'बदलती',
+  reportBug:'🐞 त्रुटी नोंदवा', recording:'रेकॉर्डिंग सुरू आहे', stopRecording:'⏹ थांबवा आणि तपासा', cancelRecording:'✕ रद्द करा',
+  promptBugTitle:'🐞 त्रुटी किंवा समस्या नोंदवा', promptBugDesc:'समस्या दाखवताना स्क्रीन रेकॉर्ड करा. या व्हिडिओ आणि तांत्रिक माहितीसह नोशनमध्ये तिकीट तयार होईल.',
+  audioLabel:'🎙️ अडचण सांगण्यासाठी आवाजाचे रेकॉर्डिंग जोडा', startRecording:'⏺ रेकॉर्डिंग सुरू करा', cancel:'रद्द करा',
+  reviewBugTitle:'🐞 त्रुटी रिपोर्ट पाठवा', issueTitle:'समस्येचे शीर्षक', whatWentWrong:'काय अडचण आली?', priority:'प्राधान्य',
+  diagnostics:'🔍 तांत्रिक माहिती', settings:'⚙️ सर्व्हर सेटिंग्ज', downloadVideo:'⬇ व्हिडिओ (.webm)', copyReport:'📋 रिपोर्ट कॉपी करा',
+  submitNotion:'🚀 नोशनमध्ये पाठवा', submittingNotion:'नोशनमध्ये तिकीट तयार होत आहे...', ticketCreated:'✅ नोशनमध्ये तिकीट तयार झाले:',
+  openNotion:'नोशनमध्ये उघडा ↗', savedLocally:'💾 व्हिडिओ स्थानिक फोल्डरमध्ये सेव्ह झाला. नोशनसाठी NOTION_TOKEN सेट करा.',
+  endpointError:'सर्व्हरशी संपर्क होऊ शकला नाही. python3 scripts/bug_server.py सुरू आहे का ते तपासा किंवा व्हिडिओ डाउनलोड करा.'}
 };
 let lang = 'en';
 const t = () => T[lang];
@@ -587,12 +713,373 @@ function applyLang(){
   renderModes(); paint(); renderRail();
   if (quiz) renderQuiz(); else renderDetail();
   try{ localStorage.setItem('scope-pt-lang', lang); }catch(_){}
+  updateBugModalTexts();
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{ lang=b.dataset.lang; applyLang(); });
 $('#theme').onclick=()=>{
   const root=document.documentElement, dark = root.dataset.theme ? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   root.dataset.theme = dark ? 'light' : 'dark';
 };
+
+/* ---------- bug reporting ---------- */
+const bugConsoleLogs = [];
+const _origConsoleError = console.error;
+const _origConsoleWarn = console.warn;
+console.error = function(...args) {
+  try {
+    bugConsoleLogs.push({
+      type: 'error',
+      time: new Date().toLocaleTimeString(),
+      text: args.map(a => (typeof a === 'object' ? JSON.stringify(a) : String(a))).join(' ')
+    });
+    if (bugConsoleLogs.length > 30) bugConsoleLogs.shift();
+  } catch (_) {}
+  _origConsoleError.apply(console, args);
+};
+console.warn = function(...args) {
+  try {
+    bugConsoleLogs.push({
+      type: 'warn',
+      time: new Date().toLocaleTimeString(),
+      text: args.map(a => (typeof a === 'object' ? JSON.stringify(a) : String(a))).join(' ')
+    });
+    if (bugConsoleLogs.length > 30) bugConsoleLogs.shift();
+  } catch (_) {}
+  _origConsoleWarn.apply(console, args);
+};
+
+let bugMediaRecorder = null;
+let bugRecordedChunks = [];
+let bugCombinedStream = null;
+let bugMicStream = null;
+let bugAudioContext = null;
+let bugTimerInterval = null;
+let bugElapsedSeconds = 0;
+let bugCurrentBlob = null;
+let bugCurrentDiagnostics = null;
+
+function updateBugModalTexts() {
+  const L = t();
+  $('#bugPromptTitle').textContent = L.promptBugTitle;
+  $('#bugPromptDesc').textContent = L.promptBugDesc;
+  $('#bugAudioLabel').textContent = L.audioLabel;
+  $('#bugReviewTitle').textContent = L.reviewBugTitle;
+  $('#bugTitleLbl').textContent = L.issueTitle;
+  $('#bugSummaryLbl').textContent = L.whatWentWrong;
+  $('#bugPriorityLbl').textContent = L.priority;
+  $('#bugDiagLbl').textContent = L.diagnostics;
+  $('#bugSettingsLbl').textContent = L.settings;
+  $('#bugTitleInput').placeholder = lang === 'mr' ? 'उदा. मूलद्रव्याचे कार्ड उघडत नाही' : 'e.g. Element card not opening';
+  $('#bugSummaryInput').placeholder = lang === 'mr' ? 'काय घडले आणि काय अपेक्षित होते ते लिहा...' : 'Describe what happened and what you expected to see...';
+}
+
+function collectDiagnostics() {
+  const curEl = sel && byZ[sel] ? {
+    z: byZ[sel].z,
+    symbol: byZ[sel].s,
+    name_en: byZ[sel].en,
+    name_mr: byZ[sel].mr,
+    category: byZ[sel].c,
+    period: byZ[sel].p,
+    group: byZ[sel].g
+  } : null;
+
+  return {
+    app: 'Open-Source SCOPE Science Lab',
+    timestamp: new Date().toISOString(),
+    url: window.location.href,
+    language: lang,
+    theme: document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+    selected_element: curEl,
+    active_color_mode: mode,
+    quiz_state: quiz ? {
+      level: quiz.level,
+      question_index: quiz.i,
+      score: quiz.score,
+      answered: quiz.answered
+    } : 'inactive',
+    screen_resolution: `${window.screen.width}x${window.screen.height}`,
+    viewport_size: `${window.innerWidth}x${window.innerHeight}`,
+    device_pixel_ratio: window.devicePixelRatio,
+    user_agent: navigator.userAgent,
+    recent_console_errors: [...bugConsoleLogs]
+  };
+}
+
+function updateRecordTimer() {
+  const m = String(Math.floor(bugElapsedSeconds / 60)).padStart(2, '0');
+  const s = String(bugElapsedSeconds % 60).padStart(2, '0');
+  $('#bugRecordTime').textContent = `${m}:${s}`;
+}
+
+async function startRecordingWorkflow(includeMic) {
+  try {
+    const displayStream = await navigator.mediaDevices.getDisplayMedia({
+      video: { displaySurface: 'browser' },
+      audio: true
+    });
+
+    bugCombinedStream = displayStream;
+    bugMicStream = null;
+    bugAudioContext = null;
+
+    if (includeMic) {
+      try {
+        bugMicStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        });
+
+        bugAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const dest = bugAudioContext.createMediaStreamDestination();
+
+        const micSource = bugAudioContext.createMediaStreamSource(bugMicStream);
+        micSource.connect(dest);
+
+        const displayAudioTracks = displayStream.getAudioTracks();
+        if (displayAudioTracks.length > 0) {
+          const displayAudioStream = new MediaStream(displayAudioTracks);
+          const dispSource = bugAudioContext.createMediaStreamSource(displayAudioStream);
+          dispSource.connect(dest);
+        }
+
+        const combinedTracks = [
+          ...displayStream.getVideoTracks(),
+          ...dest.stream.getAudioTracks()
+        ];
+        bugCombinedStream = new MediaStream(combinedTracks);
+      } catch (micErr) {
+        console.warn('Microphone unavailable, proceeding with screen audio only:', micErr);
+      }
+    }
+
+    const videoTrack = displayStream.getVideoTracks()[0];
+    if (videoTrack) {
+      videoTrack.onended = () => {
+        if (bugMediaRecorder && bugMediaRecorder.state !== 'inactive') {
+          stopRecordingWorkflow();
+        }
+      };
+    }
+
+    let mimeType = 'video/webm;codecs=vp9,opus';
+    if (!MediaRecorder.isTypeSupported(mimeType)) {
+      mimeType = 'video/webm;codecs=vp8,opus';
+      if (!MediaRecorder.isTypeSupported(mimeType)) {
+        mimeType = 'video/webm';
+        if (!MediaRecorder.isTypeSupported(mimeType)) mimeType = '';
+      }
+    }
+
+    bugRecordedChunks = [];
+    bugMediaRecorder = new MediaRecorder(bugCombinedStream, mimeType ? { mimeType } : undefined);
+
+    bugMediaRecorder.ondataavailable = e => {
+      if (e.data && e.data.size > 0) bugRecordedChunks.push(e.data);
+    };
+
+    bugMediaRecorder.onstop = () => {
+      displayStream.getTracks().forEach(t => t.stop());
+      if (bugMicStream) bugMicStream.getTracks().forEach(t => t.stop());
+      if (bugAudioContext && bugAudioContext.state !== 'closed') {
+        bugAudioContext.close().catch(() => {});
+      }
+      clearInterval(bugTimerInterval);
+      $('#bugRecordBar').hidden = true;
+
+      bugCurrentBlob = new Blob(bugRecordedChunks, { type: bugMediaRecorder.mimeType || 'video/webm' });
+      openReviewModal();
+    };
+
+    bugCurrentDiagnostics = collectDiagnostics();
+    bugElapsedSeconds = 0;
+    updateRecordTimer();
+    bugTimerInterval = setInterval(() => {
+      bugElapsedSeconds++;
+      updateRecordTimer();
+    }, 1000);
+
+    $('#bugRecordBar').hidden = false;
+    $('#bugModalOverlay').hidden = true;
+    $('#bugPromptModal').hidden = true;
+
+    bugMediaRecorder.start(250);
+  } catch (err) {
+    console.error('Failed to start recording:', err);
+    alert((t().endpointError || 'Could not start recording: ') + (err.message || err));
+  }
+}
+
+function stopRecordingWorkflow() {
+  if (bugMediaRecorder && bugMediaRecorder.state !== 'inactive') {
+    bugMediaRecorder.stop();
+  }
+}
+
+function cancelRecordingWorkflow() {
+  clearInterval(bugTimerInterval);
+  $('#bugRecordBar').hidden = true;
+  if (bugCombinedStream) bugCombinedStream.getTracks().forEach(t => t.stop());
+  if (bugMicStream) bugMicStream.getTracks().forEach(t => t.stop());
+  if (bugAudioContext && bugAudioContext.state !== 'closed') bugAudioContext.close().catch(() => {});
+  bugMediaRecorder = null;
+  bugRecordedChunks = [];
+  bugCurrentBlob = null;
+}
+
+function openReviewModal() {
+  const vidUrl = URL.createObjectURL(bugCurrentBlob);
+  const vid = $('#bugPreviewVideo');
+  vid.src = vidUrl;
+
+  const curElName = sel && byZ[sel] ? nm(byZ[sel]) : '';
+  $('#bugTitleInput').value = curElName ? `${lang==='mr'?'त्रुटी: ':'Issue with '}${curElName} (${byZ[sel].s})` : (lang==='mr'?'त्रुटी रिपोर्ट':'Bug report');
+  $('#bugSummaryInput').value = '';
+  $('#bugPrioritySelect').value = 'Medium';
+
+  $('#bugDiagContent').innerHTML = `
+    <div><strong>Element:</strong> ${bugCurrentDiagnostics.selected_element ? `${bugCurrentDiagnostics.selected_element.name_en} (#${bugCurrentDiagnostics.selected_element.z})` : 'None'}</div>
+    <div><strong>Color Mode:</strong> ${bugCurrentDiagnostics.active_color_mode}</div>
+    <div><strong>Quiz:</strong> ${typeof bugCurrentDiagnostics.quiz_state === 'object' ? `Active (Q${bugCurrentDiagnostics.quiz_state.question_index + 1})` : 'Inactive'}</div>
+    <div><strong>Language:</strong> ${bugCurrentDiagnostics.language} | <strong>Theme:</strong> ${bugCurrentDiagnostics.theme}</div>
+    <div><strong>Viewport:</strong> ${bugCurrentDiagnostics.viewport_size}</div>
+    <div style="margin-top:4px"><small>Console logs captured: ${bugCurrentDiagnostics.recent_console_errors.length}</small></div>
+  `;
+
+  const savedEndpoint = localStorage.getItem('scope-bug-endpoint') || 'http://localhost:8787/api/bug-report';
+  $('#bugEndpointInput').value = savedEndpoint;
+
+  const statusBox = $('#bugStatusBox');
+  statusBox.className = 'bug-status-box';
+  statusBox.innerHTML = '';
+
+  $('#bugSubmitBtn').disabled = false;
+  $('#bugModalOverlay').hidden = false;
+  $('#bugPromptModal').hidden = true;
+  $('#bugReviewModal').hidden = false;
+}
+
+async function submitBugReport() {
+  const title = $('#bugTitleInput').value.trim() || 'Untitled Bug';
+  const summary = $('#bugSummaryInput').value.trim();
+  const priority = $('#bugPrioritySelect').value;
+  const endpoint = $('#bugEndpointInput').value.trim() || 'http://localhost:8787/api/bug-report';
+  localStorage.setItem('scope-bug-endpoint', endpoint);
+
+  const statusBox = $('#bugStatusBox');
+  statusBox.className = 'bug-status-box active submitting';
+  statusBox.innerHTML = `<span>⏳ ${t().submittingNotion}</span>`;
+  $('#bugSubmitBtn').disabled = true;
+
+  const formData = new FormData();
+  formData.append('title', title);
+  formData.append('summary', summary);
+  formData.append('priority', priority);
+  formData.append('diagnostics', JSON.stringify(bugCurrentDiagnostics));
+  if (bugCurrentBlob) {
+    formData.append('video', bugCurrentBlob, `recording_${Date.now()}.webm`);
+  }
+
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      body: formData
+    });
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+    }
+
+    const data = await res.json();
+    if (data.notion_url) {
+      statusBox.className = 'bug-status-box active success';
+      statusBox.innerHTML = `
+        <div><strong>${t().ticketCreated}</strong></div>
+        <div style="margin-top:6px"><a href="${data.notion_url}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700;text-decoration:underline">${t().openNotion}</a></div>
+      `;
+    } else {
+      statusBox.className = 'bug-status-box active success';
+      statusBox.innerHTML = `
+        <div><strong>${data.message || t().savedLocally}</strong></div>
+        ${data.recording_url ? `<div style="margin-top:4px"><small>Video URL: <a href="${data.recording_url}" target="_blank">${data.recording_name}</a></small></div>` : ''}
+      `;
+    }
+  } catch (err) {
+    console.error('Submission error:', err);
+    statusBox.className = 'bug-status-box active error';
+    statusBox.innerHTML = `
+      <div><strong>${t().endpointError}</strong></div>
+      <div style="margin-top:4px;font-size:12px;opacity:.85">${err.message || err}</div>
+      <div style="margin-top:8px;display:flex;gap:6px">
+        <button class="btn" style="padding:4px 8px;font-size:11px" onclick="downloadBugRecording()">${t().downloadVideo}</button>
+        <button class="btn" style="padding:4px 8px;font-size:11px" onclick="copyBugReport()">${t().copyReport}</button>
+      </div>
+    `;
+    $('#bugSubmitBtn').disabled = false;
+  }
+}
+
+function downloadBugRecording() {
+  if (!bugCurrentBlob) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(bugCurrentBlob);
+  const ts = new Date().toISOString().replace(/[:.]/g, '-');
+  a.download = `scope_science_lab_bug_${ts}.webm`;
+  a.click();
+}
+
+function copyBugReport() {
+  const title = $('#bugTitleInput').value.trim() || 'Untitled Bug';
+  const summary = $('#bugSummaryInput').value.trim();
+  const priority = $('#bugPrioritySelect').value;
+  const md = `# 🐞 Bug Report: ${title}
+**Priority:** ${priority}
+**Date:** ${new Date().toISOString()}
+
+## Summary
+${summary || '(No summary provided)'}
+
+## Diagnostics
+- **Selected Element:** ${bugCurrentDiagnostics?.selected_element ? `${bugCurrentDiagnostics.selected_element.name_en} (Z=${bugCurrentDiagnostics.selected_element.z})` : 'None'}
+- **Color Mode:** ${bugCurrentDiagnostics?.active_color_mode}
+- **Language:** ${bugCurrentDiagnostics?.language}
+- **Theme:** ${bugCurrentDiagnostics?.theme}
+- **Viewport:** ${bugCurrentDiagnostics?.viewport_size}
+- **URL:** ${bugCurrentDiagnostics?.url}
+- **User Agent:** ${navigator.userAgent}
+`;
+  navigator.clipboard.writeText(md).then(() => {
+    alert(lang === 'mr' ? 'रिपोर्ट क्लिपबोर्डवर कॉपी केला!' : 'Bug report copied to clipboard!');
+  }).catch(() => {
+    alert('Could not copy report to clipboard.');
+  });
+}
+
+// Attach UI Event Listeners
+$('#bugBtn').onclick = () => {
+  $('#bugModalOverlay').hidden = false;
+  $('#bugPromptModal').hidden = false;
+  $('#bugReviewModal').hidden = true;
+};
+$('#bugPromptClose').onclick = $('#bugPromptCancel').onclick = () => {
+  $('#bugModalOverlay').hidden = true;
+};
+$('#bugPromptStart').onclick = () => {
+  startRecordingWorkflow($('#bugAudioCheck').checked);
+};
+$('#bugStopBtn').onclick = () => {
+  stopRecordingWorkflow();
+};
+$('#bugCancelBtn').onclick = () => {
+  cancelRecordingWorkflow();
+};
+$('#bugReviewClose').onclick = $('#bugReviewCancel').onclick = () => {
+  $('#bugModalOverlay').hidden = true;
+  const vid = $('#bugPreviewVideo');
+  if (vid) vid.pause();
+};
+$('#bugDownloadBtn').onclick = downloadBugRecording;
+$('#bugCopyBtn').onclick = copyBugReport;
+$('#bugSubmitBtn').onclick = submitBugReport;
 
 /* ---------- go ---------- */
 try{ const l=localStorage.getItem('scope-pt-lang'); if (l==='mr'||l==='en') lang=l; }catch(_){}
